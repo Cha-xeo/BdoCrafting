@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.company.bdocrafting/menu.application.title" opened="true">
+        <item view="User.list" title="msg://com.company.bdocrafting.view.user/UserListView.title"/>
+        <item view="Character_.list" title="msg://com.company.bdocrafting.view.character/characterListView.title"/>
+        <item view="CharactersInventory.list"
+              title="msg://com.company.bdocrafting.view.charactersinventory/charactersInventoryListView.title"/>
+        <item view="Item.list" title="msg://com.company.bdocrafting.view.item/itemListView.title"/>
+        <item view="Recipe.list" title="msg://com.company.bdocrafting.view.recipe/recipeListView.title"/>
+        <item view="RecipesIngredient.list"
+              title="msg://com.company.bdocrafting.view.recipesingredient/recipesIngredientListView.title"/>
+        <item view="RecipesOutput.list"
+              title="msg://com.company.bdocrafting.view.recipesoutput/recipesOutputListView.title"/>
+        <item view="User1.list" title="msg://com.company.bdocrafting.view.user1/user1ListView.title"/>
+    </menu>
+
+</menu-config>

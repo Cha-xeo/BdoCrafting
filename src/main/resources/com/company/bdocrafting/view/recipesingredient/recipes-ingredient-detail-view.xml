@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://recipesIngredientDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="recipesIngredientDc"
+                  class="com.company.bdocrafting.entity.RecipesIngredient">
+            <fetchPlan extends="_base">
+                <property name="idrecipeIngredient"/>
+                <property name="idItem" fetchPlan="_instance_name"/>
+                <property name="idRecipe" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="recipesIngredientDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="recipesIngredientDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <dateTimePicker id="createdAtField" property="createdAt"/>
+            <dateTimePicker id="deletedAtField" property="deletedAt"/>
+            <entityPicker id="idItemField" property="idItem">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="idRecipeField" property="idRecipe">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <textField id="itemQuantityField" property="itemQuantity"/>
+            <dateTimePicker id="updatedAtField" property="updatedAt"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
